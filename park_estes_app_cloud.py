@@ -4,7 +4,12 @@ from sqlalchemy import create_engine, text
 import os
 
 # Use Supabase Postgres if DATABASE_URL is set, otherwise fallback to SQLite
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///parking_local.db")
+import os, streamlit as st
+DATABASE_URL = (
+    st.secrets.get("DATABASE_URL")  # Streamlit Cloud secrets
+    if hasattr(st, "secrets") else None
+) or os.getenv("DATABASE_URL") or "sqlite:///parking_local.db"
+
 engine = create_engine(DATABASE_URL, echo=False)
 
 # Create table if not exists
